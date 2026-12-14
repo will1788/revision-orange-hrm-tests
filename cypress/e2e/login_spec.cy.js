@@ -4,6 +4,7 @@ describe('OrangeHRM Tests', () => {
     usernameInput: '[name="username"]',
     passwordInput: '[name="password"]',
     submitButton: '[type="submit"]',
+    dashboardGrid: '.orangehrm-dashboard-grid',
     alertContent: '.oxd-alert-content'
   }
 
@@ -12,7 +13,7 @@ describe('OrangeHRM Tests', () => {
     cy.get(selectorList.usernameInput).type('Admin')
     cy.get(selectorList.passwordInput).type('admin123')
     cy.get(selectorList.submitButton).click()
-    cy.url().should('include', '/dashboard')
+    cy.get(selectorList.dashboardGrid)
   })
   it('Login - Fail', () => {
     cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
